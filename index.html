@@ -557,6 +557,771 @@
     .ph__badge-ring { animation: none; }
   }
 
+  /* ===== Case results (copied unchanged from case-results.liquid) ===== */
+
+  .cr {
+    --cr-pad: clamp(16px, 2.4vw, 40px);
+    --cr-line: rgb(var(--cr-ink-rgb) / 0.14);
+    --cr-ease: cubic-bezier(0.2, 0.8, 0.1, 1);
+
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    scroll-margin-top: var(--cr-stack-top);
+    padding: var(--cr-pad-top) var(--cr-pad) var(--cr-pad-bottom);
+    background: var(--cr-bg);
+    color: var(--cr-ink);
+    isolation: isolate;
+  }
+
+  .cr *,
+  .cr *::before,
+  .cr *::after { box-sizing: border-box; }
+
+  .cr--grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── Header ── */
+  .cr__head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--cr-pad);
+    row-gap: 18px;
+    align-items: end;
+    padding-bottom: clamp(28px, 4vw, 56px);
+    margin-bottom: clamp(28px, 4vw, 56px);
+  }
+
+  .cr__eyebrow {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.75em;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cr__index { color: var(--cr-accent); }
+
+  /* "2026 projects" highlight */
+  .cr__eyebrow { align-items: center; flex-wrap: wrap; }
+
+  .cr__year-badge {
+    --glass-tint: rgb(var(--cr-accent-rgb) / 0.22);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    padding: 6px 14px 6px 6px;
+    border-color: rgb(var(--cr-accent-rgb) / 0.5);
+    border-radius: 999px;
+    letter-spacing: 0.12em;
+  }
+
+  .cr__year-badge::before { display: none; }
+
+  .cr__year-badge-num {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cr-accent);
+    color: var(--cr-bg);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .cr__tags .cr__tag-year {
+    border-color: rgb(var(--cr-accent-rgb) / 0.6);
+    background: rgb(var(--cr-accent-rgb) / 0.16);
+    color: var(--cr-ink);
+  }
+
+  .cr__heading {
+    grid-column: 1 / span 8;
+    margin: 0;
+    font-family: var(--cr-font-title);
+    font-size: clamp(2.6rem, 7vw, 7.5rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .cr__heading em {
+    font-style: var(--cr-title-style);
+    text-transform: none;
+    color: var(--cr-accent);
+  }
+
+  .cr__intro {
+    grid-column: 9 / span 3;
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .cr__intro p { margin: 0; }
+
+  .cr__count {
+    grid-column: 12 / span 1;
+    justify-self: end;
+    margin: 0;
+    font-size: clamp(1.6rem, 2.4vw, 2.6rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cr__count span {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ── Deck ── */
+  .cr__deck {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  .cr__card {
+    --cr-case-accent: var(--cr-accent);
+
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(16px, 2vw, 28px);
+    padding: clamp(16px, 2vw, 32px);
+    border: 1px solid var(--cr-line);
+    border-radius: clamp(14px, 1.6vw, 24px);
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(var(--cr-ink-rgb) / 0.04), transparent 60%),
+      var(--cr-card);
+    box-shadow: 0 -20px 60px -30px rgb(0 0 0 / 0.8);
+    transform-origin: 50% 0;
+    transition: transform 0.6s var(--cr-ease), filter 0.6s ease;
+  }
+
+  @media screen and (min-width: 990px) {
+    .cr--stack .cr__card {
+      position: sticky;
+      top: calc(var(--cr-stack-top) + var(--cr-i) * 16px);
+    }
+
+    .cr--stack .cr__card.is-covered {
+      transform: scale(0.965);
+      filter: brightness(0.6);
+    }
+  }
+
+  .cr__rail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cr__num { color: var(--cr-case-accent); }
+
+  .cr__tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-right: auto;
+  }
+
+  .cr__tags span {
+    padding: 5px 10px;
+    border: 1px solid var(--cr-line);
+    border-radius: 999px;
+  }
+
+  .cr__body {
+    display: grid;
+    grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: start;
+    min-height: 0;
+  }
+
+  /* ── Browser frame ── */
+  .cr__browser {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgb(var(--cr-ink-rgb) / 0.12);
+    border-radius: 14px;
+    background: #0b0b0b;
+    box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.8);
+  }
+
+  .cr__chrome {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+    background: rgb(255 255 255 / 0.04);
+    font-size: 11px;
+  }
+
+  .cr__lights { display: flex; gap: 6px; }
+
+  .cr__lights i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .cr__lights i:first-child { background: var(--cr-case-accent); }
+
+  .cr__url {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+    max-width: 340px;
+    margin-inline: auto;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    color: rgb(var(--cr-ink-rgb) / 0.7);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .cr__chrome-hint {
+    min-width: 90px;
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.4;
+  }
+
+  .cr__viewport {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-height: min(58vh, 620px);
+    width: 100%;
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .cr__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .cr__shot--placeholder {
+    height: 100%;
+    fill: rgb(var(--cr-ink-rgb) / 0.3);
+    background: rgb(var(--cr-ink-rgb) / 0.05);
+  }
+
+  /* Full-page screenshot scrolls through the frame */
+  .cr__viewport--scroll .cr__shot {
+    transition: transform 7s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  .cr__viewport--scroll:hover .cr__shot,
+  .cr__browser.is-touring .cr__viewport--scroll .cr__shot {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+
+  /* ── Info ── */
+  .cr__info {
+    display: grid;
+    gap: clamp(18px, 2vw, 28px);
+    align-content: start;
+  }
+
+  .cr__title {
+    margin: 0;
+    font-family: var(--cr-font-title);
+    font-style: var(--cr-title-style);
+    font-size: clamp(2rem, 3.6vw, 4rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .cr__summary {
+    font-size: clamp(14px, 1vw, 16px);
+    line-height: 1.55;
+    opacity: 0.8;
+  }
+
+  .cr__summary p { margin: 0; }
+
+  .cr__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    margin: 0;
+    border-block: 1px solid var(--cr-line);
+  }
+
+  .cr__metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    padding: 16px 14px 16px 0;
+  }
+
+  .cr__metric + .cr__metric {
+    padding-left: 14px;
+    border-left: 1px solid var(--cr-line);
+  }
+
+  .cr__metric dd {
+    margin: 0;
+    color: var(--cr-case-accent);
+    font-size: clamp(1.7rem, 2.6vw, 2.8rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cr__metric dt {
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  .cr__label {
+    margin: 0 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .cr__label span { text-transform: none; letter-spacing: 0.02em; }
+
+  .cr__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cr__list li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: clamp(14px, 1vw, 16px);
+    line-height: 1.4;
+  }
+
+  .cr__tick {
+    flex: none;
+    width: 14px;
+    height: 1px;
+    background: var(--cr-case-accent);
+    transform: translateY(-4px);
+  }
+
+  .cr__more { display: none; }
+  .cr__hint-mob { display: none; }
+
+  /* Proof thumbnails */
+  .cr__thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cr__thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--cr-line);
+    border-radius: 10px;
+    background: rgb(var(--cr-ink-rgb) / 0.05);
+    cursor: zoom-in;
+  }
+
+  .cr__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s var(--cr-ease), filter 0.4s ease;
+    filter: grayscale(0.4) brightness(0.85);
+  }
+
+  .cr__thumb:hover .cr__thumb-img,
+  .cr__thumb:focus-visible .cr__thumb-img { transform: scale(1.08); filter: none; }
+
+  .cr__thumb:focus-visible { outline: 2px solid var(--cr-case-accent); outline-offset: 2px; }
+
+  .cr__thumb-tag {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .cr__quote {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--cr-case-accent);
+  }
+
+  .cr__quote p {
+    margin: 0 0 8px;
+    font-family: var(--cr-font-title);
+    font-style: var(--cr-title-style);
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.35;
+  }
+
+  .cr__quote cite {
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ── Glass ── */
+  .cr-glass {
+    --glass-tint: rgb(255 255 255 / 0.07);
+
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.02) 55%),
+      var(--glass-tint);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      0 10px 30px -10px rgb(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    color: var(--cr-ink);
+  }
+
+  .cr-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--cr-ease);
+    pointer-events: none;
+  }
+
+  .cr-glass:hover::before { transform: translateX(120%); }
+
+  .cr__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.5s var(--cr-ease), border-color 0.4s ease;
+  }
+
+  .cr__btn:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / 0.32); }
+
+  /* ── Earlier work ── */
+  .cr__past {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+
+  .cr__past-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cr-line);
+  }
+
+  .cr__past-head .cr__label { margin: 0; font-size: 11px; opacity: 0.7; }
+
+  .cr__past-years {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cr__past-list { margin: 0; padding: 0; list-style: none; }
+
+  .cr__past-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding-block: clamp(14px, 1.6vw, 22px);
+    border-bottom: 1px solid var(--cr-line);
+    color: var(--cr-ink);
+    text-decoration: none;
+    transition: padding 0.5s var(--cr-ease), background-color 0.4s ease;
+  }
+
+  .cr__past-row:hover { padding-inline: 14px; background: rgb(var(--cr-ink-rgb) / 0.03); }
+  .cr__past-row:focus-visible { outline: 2px solid var(--cr-accent); outline-offset: 2px; }
+
+  .cr__past-num {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cr__past-site {
+    overflow: hidden;
+    font-family: var(--cr-font-title);
+    font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+  }
+
+  .cr__past-row:hover .cr__past-site { color: var(--cr-accent); }
+
+  .cr__past-roles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .cr__past-role {
+    padding: 6px 12px;
+    border: 1px solid var(--cr-line);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.8;
+  }
+
+  /* ── Lightbox ── */
+  .cr__lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: clamp(12px, 3vw, 40px);
+    border: 0;
+    background: rgb(8 8 8 / 0.82);
+    color: var(--cr-ink);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .cr__lightbox[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 16px;
+    animation: cr-fade 0.4s ease;
+  }
+
+  .cr__lightbox::backdrop { background: transparent; }
+
+  .cr__lb-stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .cr__lb-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.9);
+  }
+
+  .cr__lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cr__lb-caption {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .cr__lb-caption [data-lb-count] {
+    margin-right: 10px;
+    color: var(--cr-accent);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .cr__lb-nav { display: flex; gap: 8px; }
+
+  .cr__lb-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* ── Responsive ── */
+  @media screen and (max-width: 989px) {
+    .cr__heading { grid-column: 1 / -1; }
+    .cr__intro { grid-column: 1 / span 9; }
+    .cr__count { grid-column: 10 / span 3; }
+    .cr__body { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media screen and (max-width: 749px) {
+    .cr { --cr-pad: 16px; padding-top: min(var(--cr-pad-top), 64px); padding-bottom: min(var(--cr-pad-bottom), 64px); }
+    .cr__head { row-gap: 14px; padding-bottom: 24px; margin-bottom: 20px; }
+    .cr__eyebrow { row-gap: 12px; }
+    .cr__year-badge { margin-left: 0; font-size: 10px; }
+    .cr__heading { font-size: clamp(2.4rem, 12.5vw, 3.6rem); }
+    .cr__intro { grid-column: 1 / span 9; font-size: 14px; }
+    .cr__count { grid-column: 10 / span 3; }
+    .cr__deck { gap: 16px; }
+
+    /* Card */
+    .cr__card { gap: 16px; padding: 14px; border-radius: 18px; }
+    .cr__rail { flex-wrap: wrap; gap: 8px 10px; font-size: 10px; }
+    .cr__tags { gap: 6px; }
+    .cr__tags span { padding: 4px 9px; }
+    .cr__rail .cr__btn { order: 3; width: 100%; justify-content: center; padding: 11px 16px; font-size: 10px; }
+    .cr__body { gap: 20px; }
+
+    /* Browser frame */
+    .cr__browser { border-radius: 12px; }
+    .cr__chrome { gap: 10px; padding: 8px 10px; }
+    .cr__lights i { width: 7px; height: 7px; }
+    .cr__url { padding: 4px 10px; font-size: 10px; }
+    .cr__chrome-hint { display: none; }
+    .cr__viewport { aspect-ratio: 4 / 3; max-height: none; }
+
+    /* Info */
+    .cr__info { gap: 18px; }
+    .cr__title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+    .cr__summary { font-size: 14px; }
+
+    /* Metrics: three compact columns */
+    .cr__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cr__metric { justify-content: flex-end; padding: 14px 8px 14px 0; gap: 6px; }
+    .cr__metric + .cr__metric { padding-left: 10px; }
+    .cr__metric dd { font-size: clamp(1.45rem, 7vw, 2rem); }
+    .cr__metric dt { font-size: 9px; letter-spacing: 0.08em; }
+
+    /* What I did: first 6, then "Show all" */
+    .cr__list li { font-size: 14px; }
+    .cr__done:not(.is-open) .cr__extra { display: none; }
+    .cr__more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .cr__more svg { transition: transform 0.4s var(--cr-ease); }
+    .cr__done.is-open .cr__more svg { transform: rotate(180deg); }
+
+    /* Proof: swipeable strip */
+    .cr__hint-desk { display: none; }
+    .cr__hint-mob { display: inline; }
+    .cr__thumbs {
+      display: flex;
+      gap: 10px;
+      margin-inline: -14px;
+      padding: 2px 14px 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cr__thumbs::-webkit-scrollbar { display: none; }
+    .cr__thumb { flex: 0 0 62%; scroll-snap-align: start; }
+    .cr__thumb-img { filter: none; }
+
+    .cr__quote p { font-size: 17px; }
+
+    /* Earlier work */
+    .cr__past-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "site" "role"; gap: 8px; padding-block: 14px; }
+    .cr__past-row:hover { padding-inline: 0; }
+    .cr__past-num { display: none; }
+    .cr__past-site { grid-area: site; font-size: clamp(1.3rem, 6.4vw, 1.8rem); }
+    .cr__past-roles { grid-area: role; justify-content: flex-start; }
+    .cr__past-role { padding: 4px 10px; font-size: 10px; }
+
+    /* Lightbox */
+    .cr__lb-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+    .cr__lb-nav { justify-content: center; }
+  }
+
+  @keyframes cr-fade { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cr__viewport--scroll .cr__shot { transition: none; }
+    .cr__card { transition: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -661,7 +1426,255 @@
   </footer>
 </portfolio-hero>
 
-<!-- ===== Next sections (pricing, case results, roadmap, contact) go here ===== -->
+<!-- ===== CASE RESULTS ===== -->
+<case-results
+  id="results"
+  class="cr cr--stack cr--grain"
+  style="
+    --cr-bg: #111214;
+    --cr-card: #18191C;
+    --cr-ink: #ECE7DC;
+    --cr-ink-rgb: 236 231 220;
+    --cr-accent: #E8612C;
+    --cr-accent-rgb: 232 97 44;
+    --cr-font-title: var(--font-heading--family);
+    --cr-title-style: italic;
+    --cr-stack-top: 40px;
+    --cr-pad-top: 96px;
+    --cr-pad-bottom: 96px;
+  "
+><header class="cr__head">
+    <p class="cr__eyebrow">
+      <span class="cr__index">[ 002 ]</span>
+      <span>Client results</span><span class="cr__year-badge cr-glass">
+          <span class="cr__year-badge-num">2026</span><span class="cr__year-badge-text">Projects delivered this year</span></span></p>
+    <h2 class="cr__heading">Proof, not <em>promises</em></h2><div class="cr__intro"><p>Real stores, real numbers. Every result below is backed by screenshots straight from the client's dashboard.</p></div><p class="cr__count" aria-hidden="true">
+      02<span> / Cases</span>
+    </p>
+  </header><div class="cr__deck"><article
+        class="cr__card"
+        style="--cr-i: 0;"
+        data-card
+      ><div class="cr__rail">
+          <span class="cr__num">Case 01</span>
+          <span class="cr__tags"><span>Shopify rebuild</span><span class="cr__tag-year">2026</span></span><a class="cr__btn cr-glass" href="https://jamesarmour.ca" target="_blank" rel="noopener">
+              <span>Visit live site</span>
+            </a></div>
+        <div class="cr__body"><figure class="cr__browser" data-browser>
+            <div class="cr__chrome" aria-hidden="true">
+              <span class="cr__lights"><i></i><i></i><i></i></span>
+              <span class="cr__url">
+                <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                jamesarmour.ca
+              </span>
+              <span class="cr__chrome-hint">Hover to scroll</span>
+            </div>
+            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-1-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
+          </figure><div class="cr__info">
+            <h3 class="cr__title">James Armour Co. LTD</h3><div class="cr__summary"><p>A short line on the challenge and what changed after we worked together.</p></div><dl class="cr__metrics"><div class="cr__metric">
+                      <dt>Performance score</dt>
+                      <dd data-count="98">98</dd>
+                    </div><div class="cr__metric">
+                      <dt>SEO score</dt>
+                      <dd data-count="96">96</dd>
+                    </div><div class="cr__metric">
+                      <dt>Accessibility</dt>
+                      <dd data-count="92">92</dd>
+                    </div></dl><div class="cr__done" data-done>
+                <p class="cr__label">What I did</p>
+                <ul class="cr__list"><li><span class="cr__tick" aria-hidden="true"></span>Full Shopify store rebuild & theme development</li><li><span class="cr__tick" aria-hidden="true"></span>
+Custom Shopify theme design and customization</li><li><span class="cr__tick" aria-hidden="true"></span>
+Mobile-first responsive layout</li><li><span class="cr__tick" aria-hidden="true"></span>
+Collection, product and search page templates</li><li><span class="cr__tick" aria-hidden="true"></span>
+Custom sections built in Liquid</li><li><span class="cr__tick" aria-hidden="true"></span>
+Product uploads, listings and catalogue setup</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+SEO foundations: titles, meta, alt text</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+Technical SEO & Core Web Vitals</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+Speed optimisation and image compression</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+Google Search Console & GA4 setup</li></ul><button type="button" class="cr__more cr-glass" data-more aria-expanded="false">
+                    <span data-more-label>Show all 10</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button></div><div class="cr__proof">
+                <p class="cr__label">Proof <span class="cr__hint-desk">— click to enlarge</span><span class="cr__hint-mob">— swipe, tap to enlarge</span></p>
+                <div class="cr__thumbs"><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-1-proof-1.jpg"
+                        data-caption="Homepage: featured collection grid"
+                        aria-label="Open proof 1: Homepage: featured collection grid"
+                      >
+                        <img src="images/cases/case-1-proof-1.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">01</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-1-proof-2.jpg"
+                        data-caption="Brand tiles, carousel &amp; logo strip"
+                        aria-label="Open proof 2: Brand tiles, carousel &amp; logo strip"
+                      >
+                        <img src="images/cases/case-1-proof-2.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">02</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-1-proof-3.jpg"
+                        data-caption="Category cards &amp; brand sections"
+                        aria-label="Open proof 3: Category cards &amp; brand sections"
+                      >
+                        <img src="images/cases/case-1-proof-3.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">03</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-1-proof-4.jpg"
+                        data-caption="Header, brand menu &amp; collection page"
+                        aria-label="Open proof 4: Header, brand menu &amp; collection page"
+                      >
+                        <img src="images/cases/case-1-proof-4.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">04</span>
+                      </button></div>
+              </div></div>
+        </div>
+      </article><article
+        class="cr__card"
+        style="--cr-i: 1;"
+        data-card
+      ><div class="cr__rail">
+          <span class="cr__num">Case 02</span>
+          <span class="cr__tags"><span>Shopify SEO & growth</span><span class="cr__tag-year">2026</span></span><a class="cr__btn cr-glass" href="https://storageorganisers.com.au" target="_blank" rel="noopener">
+              <span>Visit live site</span>
+            </a></div>
+        <div class="cr__body"><figure class="cr__browser" data-browser>
+            <div class="cr__chrome" aria-hidden="true">
+              <span class="cr__lights"><i></i><i></i><i></i></span>
+              <span class="cr__url">
+                <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                storageorganisers.com.au
+              </span>
+              <span class="cr__chrome-hint">Hover to scroll</span>
+            </div>
+            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-2-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
+          </figure><div class="cr__info">
+            <h3 class="cr__title">Storage Organisers</h3><div class="cr__summary"><p>A short line on the challenge and what changed after we worked together.</p></div><dl class="cr__metrics"><div class="cr__metric">
+                      <dt>Organic traffic</dt>
+                      <dd data-count="+40%">+40%</dd>
+                    </div><div class="cr__metric">
+                      <dt>Conversion rate</dt>
+                      <dd data-count="+13%">+13%</dd>
+                    </div><div class="cr__metric">
+                      <dt>Avg. rating</dt>
+                      <dd data-count="9.9">9.9</dd>
+                    </div></dl><div class="cr__done" data-done>
+                <p class="cr__label">What I did</p>
+                <ul class="cr__list"><li><span class="cr__tick" aria-hidden="true"></span>Full Shopify store rebuild & theme development</li><li><span class="cr__tick" aria-hidden="true"></span>
+Custom Shopify theme design and customization</li><li><span class="cr__tick" aria-hidden="true"></span>
+Mobile-first responsive layout</li><li><span class="cr__tick" aria-hidden="true"></span>
+Collection, product and search page templates</li><li><span class="cr__tick" aria-hidden="true"></span>
+Custom sections built in Liquid</li><li><span class="cr__tick" aria-hidden="true"></span>
+Product uploads, listings and catalogue setup</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+SEO foundations: titles, meta, alt text</li><li class="cr__extra"><span class="cr__tick" aria-hidden="true"></span>
+Technical SEO & Core Web Vitals</li></ul><button type="button" class="cr__more cr-glass" data-more aria-expanded="false">
+                    <span data-more-label>Show all 8</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button></div><div class="cr__proof">
+                <p class="cr__label">Proof <span class="cr__hint-desk">— click to enlarge</span><span class="cr__hint-mob">— swipe, tap to enlarge</span></p>
+                <div class="cr__thumbs"><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-2-proof-1.jpg"
+                        data-caption=""
+                        aria-label="Open proof 1"
+                      >
+                        <img src="images/cases/case-2-proof-1.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">01</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-2-proof-2.jpg"
+                        data-caption=""
+                        aria-label="Open proof 2"
+                      >
+                        <img src="images/cases/case-2-proof-2.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">02</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-2-proof-3.jpg"
+                        data-caption=""
+                        aria-label="Open proof 3"
+                      >
+                        <img src="images/cases/case-2-proof-3.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">03</span>
+                      </button><button
+                        type="button"
+                        class="cr__thumb"
+                        data-proof
+                        data-full="images/cases/case-2-proof-4.jpg"
+                        data-caption=""
+                        aria-label="Open proof 4"
+                      >
+                        <img src="images/cases/case-2-proof-4.jpg" alt="" loading="lazy" class="cr__thumb-img" data-auto-img>
+                        <span class="cr__thumb-tag">04</span>
+                      </button></div>
+              </div></div>
+        </div>
+      </article></div><div class="cr__past">
+      <div class="cr__past-head">
+        <p class="cr__label">Earlier work</p><span class="cr__past-years">2020 — 2025</span></div>
+      <ul class="cr__past-list" role="list"><li>
+              <a class="cr__past-row" href="https://belcopia.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">01</span>
+                <span class="cr__past-site">belcopia.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://archicfurniture.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">02</span>
+                <span class="cr__past-site">archicfurniture.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://primefair.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">03</span>
+                <span class="cr__past-site">primefair.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://innovdepot.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">04</span>
+                <span class="cr__past-site">innovdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://theeverythingdepot.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">05</span>
+                <span class="cr__past-site">theeverythingdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://rcncpas.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">06</span>
+                <span class="cr__past-site">rcncpas.com</span><span class="cr__past-roles"><span class="cr__past-role">Inside sales</span><span class="cr__past-role"> Email marketing</span><span class="cr__past-role"> Calendar management</span></span></a>
+            </li></ul>
+    </div><dialog class="cr__lightbox" data-lightbox aria-label="Proof screenshot">
+    <div class="cr__lb-stage">
+      <img class="cr__lb-img" src="" alt="" data-lb-img>
+    </div>
+    <div class="cr__lb-bar">
+      <p class="cr__lb-caption"><span data-lb-count></span> <span data-lb-caption></span></p>
+      <div class="cr__lb-nav">
+        <button type="button" class="cr__lb-btn cr-glass" data-lb-prev aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button type="button" class="cr__lb-btn cr-glass" data-lb-next aria-label="Next">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button type="button" class="cr__lb-btn cr-glass" data-lb-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</case-results>
+
+<!-- ===== Next sections (pricing, roadmap, contact) go here ===== -->
 <section id="pricing"></section>
 <section id="contact"></section>
 
@@ -749,6 +1762,184 @@
     customElements.define('portfolio-hero', PortfolioHero);
   }
 
+</script>
+<script>
+
+  if (!customElements.get('case-results')) {
+    class CaseResults extends HTMLElement {
+      connectedCallback() {
+        this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.initCounters();
+        this.initTour();
+        this.initStack();
+        this.initLightbox();
+        this.initMore();
+      }
+
+      /* Mobile: "Show all" for long "What I did" lists */
+      initMore() {
+        this.querySelectorAll('[data-more]').forEach((btn) => {
+          const box = btn.closest('[data-done]');
+          const label = btn.querySelector('[data-more-label]');
+          const openText = label.textContent;
+          btn.addEventListener('click', () => {
+            const open = box.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', open);
+            label.textContent = open ? 'Show less' : openText;
+            if (!open) box.scrollIntoView({ block: 'nearest', behavior: this.reduced ? 'auto' : 'smooth' });
+          });
+        });
+      }
+
+      disconnectedCallback() {
+        this.counterObserver?.disconnect();
+        this.tourObserver?.disconnect();
+        this.resizeObserver?.disconnect();
+        window.removeEventListener('scroll', this.onScroll);
+        window.removeEventListener('resize', this.onResize);
+      }
+
+      /* Count metrics up from 0 when they scroll into view: "+212%", "$48k", "3.2x" */
+      initCounters() {
+        const els = [...this.querySelectorAll('[data-count]')];
+        if (!els.length || this.reduced) return;
+        const animate = (el) => {
+          const raw = el.dataset.count;
+          const m = raw.match(/^(.*?)(\d[\d,]*\.?\d*)(.*)$/);
+          if (!m) return;
+          const [, pre, num, post] = m;
+          const target = parseFloat(num.replace(/,/g, ''));
+          const decimals = (num.split('.')[1] || '').length;
+          const commas = num.includes(',');
+          const start = performance.now();
+          const dur = 1600;
+          const step = (now) => {
+            const t = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - t, 4);
+            let val = (target * eased).toFixed(decimals);
+            if (commas) val = Number(val).toLocaleString('en-US', { minimumFractionDigits: decimals });
+            el.textContent = pre + val + post;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        this.counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              animate(e.target);
+              this.counterObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.6 });
+        els.forEach((el) => this.counterObserver.observe(el));
+      }
+
+      /* On touch devices there's no hover: scroll the preview when it's in view */
+      initTour() {
+        if (this.reduced || window.matchMedia('(hover: hover)').matches) return;
+        this.tourObserver = new IntersectionObserver((entries) => {
+          entries.forEach((e) => e.target.classList.toggle('is-touring', e.isIntersecting));
+        }, { threshold: 0.7 });
+        this.querySelectorAll('[data-browser]').forEach((el) => this.tourObserver.observe(el));
+      }
+
+      /* Dim & shrink a card once the next one stacks over it */
+      initStack() {
+        if (!this.classList.contains('cr--stack')) return;
+        const cards = [...this.querySelectorAll('[data-card]')];
+        if (cards.length < 2) return;
+
+        /* A card taller than the screen must scroll fully into view before it sticks,
+           otherwise its bottom (proof thumbnails) would be hidden under the next card. */
+        const layout = () => {
+          const desktop = window.matchMedia('(min-width: 990px)').matches;
+          const base = parseFloat(getComputedStyle(this).getPropertyValue('--cr-stack-top')) || 0;
+          cards.forEach((card, i) => {
+            if (!desktop) { card.style.top = ''; return; }
+            const ideal = base + i * 16;
+            const fit = window.innerHeight - card.offsetHeight - 24;
+            card.style.top = Math.min(ideal, fit) + 'px';
+          });
+        };
+        layout();
+        this.resizeObserver = new ResizeObserver(layout);
+        cards.forEach((card) => this.resizeObserver.observe(card));
+        this.onResize = layout;
+        window.addEventListener('resize', layout);
+
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          cards.forEach((card, i) => {
+            const next = cards[i + 1];
+            if (!next) return;
+            const covered = next.getBoundingClientRect().top < card.getBoundingClientRect().top + 60;
+            card.classList.toggle('is-covered', covered);
+          });
+        };
+        this.onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener('scroll', this.onScroll, { passive: true });
+        update();
+      }
+
+      initLightbox() {
+        const dialog = this.querySelector('[data-lightbox]');
+        if (!dialog) return;
+        const img = dialog.querySelector('[data-lb-img]');
+        const caption = dialog.querySelector('[data-lb-caption]');
+        const count = dialog.querySelector('[data-lb-count]');
+        let items = [];
+        let index = 0;
+
+        const show = (i) => {
+          index = (i + items.length) % items.length;
+          const btn = items[index];
+          img.src = btn.dataset.full;
+          img.alt = btn.dataset.caption || '';
+          caption.textContent = btn.dataset.caption || '';
+          count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+        };
+
+        this.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-proof]');
+          if (!btn) return;
+          items = [...btn.closest('[data-card]').querySelectorAll('[data-proof]')];
+          show(items.indexOf(btn));
+          dialog.showModal();
+        });
+
+        dialog.querySelector('[data-lb-prev]').addEventListener('click', () => show(index - 1));
+        dialog.querySelector('[data-lb-next]').addEventListener('click', () => show(index + 1));
+        dialog.querySelector('[data-lb-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog || e.target.classList.contains('cr__lb-stage')) dialog.close();
+        });
+        dialog.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') show(index - 1);
+          if (e.key === 'ArrowRight') show(index + 1);
+        });
+      }
+    }
+    customElements.define('case-results', CaseResults);
+  }
+
+/* Auto images: tries images/cases/NAME.jpg, then .png; hides the slot if neither exists */
+document.querySelectorAll('[data-auto-img]').forEach(function(img){
+  var fail=function(){
+    if(/.jpg$/.test(img.src)){img.src=img.src.replace(/.jpg$/,'.png');return;}
+    var thumb=img.closest('[data-proof]');
+    if(thumb){var box=thumb.closest('.cr__proof');thumb.remove();if(box&&!box.querySelector('[data-proof]'))box.remove();}
+    else{img.remove();var h=document.querySelector('.cr__chrome-hint');}
+  };
+  img.addEventListener('error',fail);
+  img.addEventListener('load',function(){var t=img.closest('[data-proof]');if(t)t.dataset.full=img.src;});
+  if(img.complete&&img.naturalWidth===0)fail();
+});
 </script>
 </body>
 </html>
