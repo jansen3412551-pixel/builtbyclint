@@ -954,14 +954,26 @@
   .cr__metric {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     gap: 6px;
     padding: 16px 14px 16px 0;
   }
+
+  /* Longer values (e.g. "SEO + AI") use a slightly smaller size so they always fit */
+  .cr__metrics .cr__metric--long dd { font-size: clamp(1.4rem, 2vw, 2.2rem); }
 
   .cr__metric + .cr__metric {
     padding-left: 14px;
     border-left: 1px solid var(--cr-line);
   }
+
+  /* Four results: four even columns on desktop */
+  .cr__metrics:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cr__metrics:has(> :nth-child(4)) .cr__metric dd { font-size: clamp(1.6rem, 2.2vw, 2.4rem); }
+
+  /* Whole preview opens the live site */
+  .cr__viewport-link { display: block; color: inherit; cursor: pointer; }
+  .cr__viewport-link:focus-visible { outline: 2px solid var(--cr-accent); outline-offset: -2px; }
 
   .cr__metric dd {
     margin: 0;
@@ -1373,6 +1385,12 @@
 
     /* Metrics: three compact columns */
     .cr__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Four results on phones: 2 x 2 */
+    .cr__metrics:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cr__metrics:has(> :nth-child(4)) .cr__metric:nth-child(3) { padding-left: 0; border-left: 0; }
+    .cr__metrics:has(> :nth-child(4)) .cr__metric:nth-child(n+3) { border-top: 1px solid var(--cr-line); }
+    .cr__metrics:has(> :nth-child(4)) .cr__metric dd { font-size: clamp(1.45rem, 7vw, 2rem); }
+    .cr__metrics .cr__metric--long dd { font-size: clamp(1.05rem, 5vw, 1.45rem); }
     .cr__metric { justify-content: flex-end; padding: 14px 8px 14px 0; gap: 6px; }
     .cr__metric + .cr__metric { padding-left: 10px; }
     .cr__metric dd { font-size: clamp(1.45rem, 7vw, 2rem); }
@@ -2288,16 +2306,17 @@
                 <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                 jamesarmour.shop
               </span>
-              <span class="cr__chrome-hint">Hover to zoom</span>
-            </div>
-            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-1-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
-          </figure><div class="cr__info">
+              <span class="cr__chrome-hint">Click to visit</span>
+            </div><a class="cr__viewport-link" href="https://jamesarmour.shop/" target="_blank" rel="noopener" aria-label="Visit jamesarmour.shop (opens in a new tab)"><div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-1-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div></a></figure><div class="cr__info">
             <h3 class="cr__title">James Armour Co. LTD</h3><div class="cr__summary"><p>Gave James Armour a complete rebuild, with a stronger focus on how contractors, tradespeople, and businesses shop for industrial supplies. The new storefront brings products into a clearer structure, makes browsing more straightforward, and gives customers a better way to find the equipment and supplies they need for the job.</p></div><dl class="cr__metrics"><div class="cr__metric">
-                      <dt>Complete Rebuild</dt>
-                      <dd data-count="100%">100%</dd>
+                      <dt>Performance<span class="cr__metric-note">A faster shopping experience</span></dt>
+                      <dd data-count="98">98</dd>
                     </div><div class="cr__metric">
-                      <dt>Conversion Rate</dt>
-                      <dd data-count="3.4%">3.4%</dd>
+                      <dt>Accessibility<span class="cr__metric-note">A more accessible storefront</span></dt>
+                      <dd data-count="96">96</dd>
+                    </div><div class="cr__metric">
+                      <dt>SEO Score<span class="cr__metric-note">Stronger search foundations</span></dt>
+                      <dd data-count="92">92</dd>
                     </div><div class="cr__metric">
                       <dt>Page Load</dt>
                       <dd data-count="1.3s">1.3s</dd>
@@ -2374,19 +2393,17 @@ UX/UI and conversion rate optimization</li></ul><button type="button" class="cr_
                 <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                 mccoyteascanada.com
               </span>
-              <span class="cr__chrome-hint">Hover to zoom</span>
-            </div>
-            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-2-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
-          </figure><div class="cr__info">
+              <span class="cr__chrome-hint">Click to visit</span>
+            </div><a class="cr__viewport-link" href="https://www.mccoyteascanada.com/" target="_blank" rel="noopener" aria-label="Visit mccoyteascanada.com (opens in a new tab)"><div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-2-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div></a></figure><div class="cr__info">
             <h3 class="cr__title">McCoy Teas Canada</h3><div class="cr__summary"><p>Reworked McCoy Teas Canada's online store to better showcase its tea collections, from everyday favourites to specialty blends. The focus was on giving customers a more enjoyable way to browse, discover products, and find teas that suit their tastes, while building a stronger online presence for the brand.</p></div><dl class="cr__metrics"><div class="cr__metric">
-                      <dt>Desktop Lighthouse score</dt>
-                      <dd data-count="99">99</dd>
+                      <dt>Brand Transformation<span class="cr__metric-note">End to end digital revamp</span></dt>
+                      <dd data-count="360°">360°</dd>
                     </div><div class="cr__metric">
-                      <dt>Page Rendering</dt>
-                      <dd data-count="0.8s">0.8s</dd>
-                    </div><div class="cr__metric">
-                      <dt>Technical quality score</dt>
-                      <dd data-count="96">96</dd>
+                      <dt>Store Rebuild<span class="cr__metric-note">Custom Shopify development</span></dt>
+                      <dd data-count="100%">100%</dd>
+                    </div><div class="cr__metric cr__metric--long">
+                      <dt>Search Visibility<span class="cr__metric-note">Traditional and AI search optimization</span></dt>
+                      <dd data-count="SEO + AI">SEO + AI</dd>
                     </div></dl><div class="cr__done" data-done>
                 <p class="cr__label">What I did</p>
                 <ul class="cr__list"><li><span class="cr__tick" aria-hidden="true"></span>Complete Shopify store rebuild and development</li><li><span class="cr__tick" aria-hidden="true"></span>
@@ -2467,18 +2484,16 @@ UX/UI and conversion rate optimization</li></ul><button type="button" class="cr_
                 <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                 kawarthamarkingstakes.ca
               </span>
-              <span class="cr__chrome-hint">Hover to zoom</span>
-            </div>
-            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-3-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
-          </figure><div class="cr__info">
+              <span class="cr__chrome-hint">Click to visit</span>
+            </div><a class="cr__viewport-link" href="https://kawarthamarkingstakes.ca/" target="_blank" rel="noopener" aria-label="Visit kawarthamarkingstakes.ca (opens in a new tab)"><div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-3-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div></a></figure><div class="cr__info">
             <h3 class="cr__title">Kawartha Marking Stakes</h3><div class="cr__summary"><p>Kawartha Marking Stakes needed a storefront that did justice to its products. I rebuilt the Shopify website from the ground up, giving its wood marking stakes a stronger online presentation and making it easier for customers to browse the range, understand what each product offers, and find the right option for their projects.</p></div><dl class="cr__metrics"><div class="cr__metric">
-                      <dt>Performance</dt>
+                      <dt>Performance<span class="cr__metric-note">Desktop Lighthouse score</span></dt>
                       <dd data-count="100">100</dd>
                     </div><div class="cr__metric">
-                      <dt>Contentful Paint</dt>
+                      <dt>Contentful Paint<span class="cr__metric-note">Largest Contentful Paint</span></dt>
                       <dd data-count="0.3s">0.3s</dd>
                     </div><div class="cr__metric">
-                      <dt>Technical quality score</dt>
+                      <dt>Best Practices<span class="cr__metric-note">Technical quality score</span></dt>
                       <dd data-count="96">96</dd>
                     </div></dl><div class="cr__done" data-done>
                 <p class="cr__label">What I did</p>
@@ -2558,10 +2573,8 @@ Shopify app integrations and configuration</li></ul><button type="button" class=
                 <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                 storageorganisers.com.au
               </span>
-              <span class="cr__chrome-hint">Hover to zoom</span>
-            </div>
-            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-4-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
-          </figure><div class="cr__info">
+              <span class="cr__chrome-hint">Click to visit</span>
+            </div><a class="cr__viewport-link" href="https://storageorganisers.com.au/" target="_blank" rel="noopener" aria-label="Visit storageorganisers.com.au (opens in a new tab)"><div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-4-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div></a></figure><div class="cr__info">
             <h3 class="cr__title">Storage Organisers</h3><div class="cr__summary"><p>Worked on making Storage Organisers a more reliable place to shop for home organisation products. A big part of the project involved fixing confusing product information, clarifying measurements and compatibility, and helping customers know exactly what they're buying before placing an order. Alongside these improvements, I worked on growing the store's organic search presence and visibility across Google and AI search.</p></div><dl class="cr__metrics"><div class="cr__metric">
                       <dt>Search Impressions<span class="cr__metric-note">972K vs. 694K</span></dt>
                       <dd data-count="+40%">+40%</dd>
@@ -2665,10 +2678,8 @@ Ongoing website improvements and optimization</li></ul><button type="button" cla
                 <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                 orlenaofficial.com.au
               </span>
-              <span class="cr__chrome-hint">Hover to zoom</span>
-            </div>
-            <div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-5-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div>
-          </figure><div class="cr__info">
+              <span class="cr__chrome-hint">Click to visit</span>
+            </div><a class="cr__viewport-link" href="https://orlenaofficial.com.au/" target="_blank" rel="noopener" aria-label="Visit orlenaofficial.com.au (opens in a new tab)"><div class="cr__viewport cr__viewport--scroll"><img src="images/cases/case-5-site.jpg" alt="" loading="lazy" class="cr__shot" data-auto-img></div></a></figure><div class="cr__info">
             <h3 class="cr__title">Orlena Official</h3><div class="cr__summary"><p>Gave Orlena Official a complete Shopify makeover, creating a more polished home for its clothing collections. From browsing styles and exploring product bundles to placing an order, the store was reworked to make every step feel easier for customers, backed by ongoing SEO, email campaigns, and paid advertising.</p></div><dl class="cr__metrics"><div class="cr__metric">
                       <dt>SEO Score<span class="cr__metric-note">Search optimization</span></dt>
                       <dd data-count="100">100</dd>
