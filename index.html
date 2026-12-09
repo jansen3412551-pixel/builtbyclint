@@ -5234,7 +5234,15 @@ document.querySelectorAll('[data-auto-img]').forEach(function(img){
           if (fields) fields.hidden = false;
 
           dialog.showModal();
-          dialog.querySelector('input[name="contact[name]"]')?.focus();
+          dialog.scrollTop = 0;
+          /* Phones: don't jump straight into the name field. That pops the keyboard up over the
+             booking form, so the form opens on screen first and the keyboard comes up on tap */
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            dialog.querySelector('input[name="contact[name]"]')?.focus();
+          } else {
+            dialog.querySelector('[data-book-close]')?.focus({ preventScroll: true });
+            dialog.querySelector('[data-book-close]')?.blur();
+          }
         };
         this.addEventListener('click', this.onBook);
 
