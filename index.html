@@ -576,9 +576,16 @@
     .ph__meta--center,
     .ph__meta--end { grid-column: span 12; justify-content: flex-start; }
     .ph__name { font-size: clamp(3rem, 26vw, 9rem); }
-    .ph__badge { top: 0; right: 0; width: 88px; }
+    /* Phones: the "Let's get to work" badge sits small, centred at the top */
+    /* Only "[ 001 ] Portfolio" stays in the top rail on phones */
+    .ph__rail--top .ph__meta--center,
+    .ph__rail--top .ph__meta--end,
+    .ph__eyebrow-years { display: none; }
+    .ph__rail--top { justify-content: center; }
+    .ph__rail--top .ph__meta { justify-content: center; }
+    .ph__badge { position: relative; top: auto; right: auto; order: -1; align-self: center; width: 70px; margin: 0 auto 18px; }
     .ph__badge-ring { font-size: 16px; }
-    .ph__rail--bottom { row-gap: 22px; padding-top: 56px; }
+    .ph__rail--bottom { row-gap: 22px; padding-top: 84px; }
     .ph__intro,
     .ph__disciplines,
     .ph__actions { grid-column: 1 / -1; }
@@ -596,7 +603,7 @@
     .ph__consult-icon { width: 34px; height: 34px; }
     .ph__consult-go { width: 34px; height: 34px; margin-left: auto; }
 
-    .ph__tools { bottom: -12px; }
+    .ph__tools { bottom: -44px; }
 
     .ph__tools-list { --size: 52px; }
   }
@@ -2368,7 +2375,7 @@
   <span class="ph__glow" aria-hidden="true"></span><header class="ph__rail ph__rail--top ph-fade" style="--d: 0">
     <p class="ph__meta">
       <span class="ph__index">[ 001 ]</span>
-      <span>Portfolio - 2020 / 2026</span>
+      <span>Portfolio<span class="ph__eyebrow-years"> - 2020 / 2026</span></span>
     </p>
     <p class="ph__meta ph__meta--center">
       <span>Based in the Philippines</span><span class="ph__sep" aria-hidden="true">/</span>
