@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Built by Clint — Shopify rebuilds, listings &amp; SEO</title>
+<title>Built by Clint - Shopify rebuilds, listings &amp; SEO</title>
 <meta name="description" content="Working behind the scenes to help eCommerce brands grow through better Shopify stores, smarter SEO, and digital experiences that make shopping easier for their customers.">
 <meta property="og:title" content="Built by Clint">
 <meta property="og:image" content="images/social-sharing-1200x628.jpg">
@@ -106,25 +106,32 @@
   .ph__index { color: var(--ph-accent); }
   .ph__sep { opacity: 0.35; }
 
+  /* Availability: a small live signal meter (three bars that rise and fall) */
   .ph__dot {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ph-accent);
+    --ph-bar: linear-gradient(var(--ph-accent), var(--ph-accent));
+
+    flex: none;
+    width: 11px;
+    height: 10px;
+    background:
+      var(--ph-bar) 0 100% / 2px 45% no-repeat,
+      var(--ph-bar) 4.5px 100% / 2px 75% no-repeat,
+      var(--ph-bar) 9px 100% / 2px 100% no-repeat;
+    animation: ph-signal 1.4s ease-in-out infinite alternate;
   }
 
-  .ph__dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: inherit;
-    animation: ph-pulse 2s var(--ph-ease) infinite;
+  .ph__dot--off {
+    --ph-bar: linear-gradient(rgb(var(--ph-ink-rgb) / 0.35), rgb(var(--ph-ink-rgb) / 0.35));
+    animation: none;
   }
 
-  .ph__dot--off { background: rgb(var(--ph-ink-rgb) / 0.35); }
-  .ph__dot--off::after { display: none; }
+  @keyframes ph-signal {
+    0% { background-size: 2px 45%, 2px 75%, 2px 100%; }
+    50% { background-size: 2px 90%, 2px 40%, 2px 70%; }
+    100% { background-size: 2px 60%, 2px 100%, 2px 35%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .ph__dot { animation: none; } }
 
   /* ── Stage ── */
   .ph__stage {
@@ -1464,21 +1471,24 @@
     cursor: pointer;
   }
 
+  /* White track; the part you've dragged over fills with the accent */
   .pr__range::-webkit-slider-runnable-track {
-    height: 2px;
-    background: linear-gradient(to right, var(--pr-accent) var(--fill), rgb(var(--pr-ink-rgb) / 0.18) var(--fill));
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--pr-accent) var(--fill), #fff var(--fill));
   }
 
   .pr__range::-moz-range-track {
-    height: 2px;
-    background: linear-gradient(to right, var(--pr-accent) var(--fill), rgb(var(--pr-ink-rgb) / 0.18) var(--fill));
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--pr-accent) var(--fill), #fff var(--fill));
   }
 
   .pr__range::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 26px;
     height: 26px;
-    margin-top: -12px;
+    margin-top: -10px;
     border: 1px solid rgb(255 255 255 / 0.3);
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.5), rgb(var(--pr-accent-rgb) / 0.85) 60%);
@@ -2069,7 +2079,7 @@
   <span class="ph__glow" aria-hidden="true"></span><header class="ph__rail ph__rail--top ph-fade" style="--d: 0">
     <p class="ph__meta">
       <span class="ph__index">[ 001 ]</span>
-      <span>Portfolio — 2020 / 2026</span>
+      <span>Portfolio - 2020 / 2026</span>
     </p>
     <p class="ph__meta ph__meta--center">
       <span>Based in the Philippines</span><span class="ph__sep" aria-hidden="true">/</span>
@@ -3502,7 +3512,7 @@ SEO</span>
                 </li><li class="pr__item">
                   <svg class="pr__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                   <span>
-Product listings — up to 100 SKUs</span>
+Product listings up to 100 SKUs</span>
                 </li><li class="pr__item">
                   <svg class="pr__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                   <span>
@@ -3540,11 +3550,11 @@ Sitewide SEO</span>
         data-price="1895"
         data-name="All-in"
         data-skus-apply="true"
-        data-included="300"
+        data-included="200"
         data-note="Up to 200 – 300 SKUs included"
       >
         <div class="pr__plan-top"><span class="pr__flag">Most complete</span></div>
-        <h3 class="pr__name">All-in</h3><p class="pr__tagline">Rebuild, rank and grow — the full package.</p><div class="pr__price-wrap">
+        <h3 class="pr__name">All-in</h3><p class="pr__tagline">Rebuild, rank and grow. The full package.</p><div class="pr__price-wrap">
           <p class="pr__price">
             <span class="pr__cur">$</span><span class="pr__amount" data-amount>1,895</span>
           </p>
@@ -3556,7 +3566,7 @@ Sitewide SEO</span>
                 </li><li class="pr__item">
                   <svg class="pr__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                   <span>
-Product listings — up to 300 SKUs</span>
+Product listings up to 300 SKUs</span>
                 </li><li class="pr__item">
                   <svg class="pr__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                   <span>
