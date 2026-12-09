@@ -576,14 +576,12 @@
     .ph__meta--center,
     .ph__meta--end { grid-column: span 12; justify-content: flex-start; }
     .ph__name { font-size: clamp(3rem, 26vw, 9rem); }
-    /* Phones: the "Let's get to work" badge sits small, centred at the top */
+    /* Phones: the "Let's get to work" badge sits small in the top-right corner */
     /* Only "[ 001 ] Portfolio" stays in the top rail on phones */
     .ph__rail--top .ph__meta--center,
     .ph__rail--top .ph__meta--end,
     .ph__eyebrow-years { display: none; }
-    .ph__rail--top { justify-content: center; }
-    .ph__rail--top .ph__meta { justify-content: center; }
-    .ph__badge { position: relative; top: auto; right: auto; order: -1; align-self: center; width: 70px; margin: 0 auto 18px; }
+    .ph__badge { top: -34px; right: 0; width: 70px; }
     .ph__badge-ring { font-size: 16px; }
     .ph__rail--bottom { row-gap: 22px; padding-top: 84px; }
     .ph__intro,
