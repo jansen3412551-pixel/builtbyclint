@@ -891,22 +891,17 @@
     opacity: 0.4;
   }
 
+  /* The frame takes the screenshot's own shape, so the whole page shows, centred, with nothing cut off */
   .cr__viewport {
     position: relative;
-    aspect-ratio: 16 / 10;
-    max-height: min(58vh, 620px);
     width: 100%;
     overflow: hidden;
-    container-type: size;
   }
 
   .cr__shot {
     display: block;
     width: 100%;
     height: auto;
-    min-height: 100%;
-    object-fit: cover;
-    object-position: left top;
     transform-origin: 50% 50%;
   }
 
@@ -1368,8 +1363,6 @@
     .cr__chrome-hint { display: none; }
     /* Phones: the whole screenshot sits fixed in the frame (no cropping, no movement)
        and slowly zooms in and out while the preview is on screen; tap also zooms */
-    .cr__viewport { aspect-ratio: auto; max-height: none; container-type: normal; }
-    .cr__shot { height: auto; min-height: 0; }
     .cr__browser.is-touring .cr__viewport--scroll .cr__shot { animation: cr-breathe 3.2s ease-in-out infinite alternate; }
     .cr__viewport--scroll:active .cr__shot { scale: 1.08; }
 
