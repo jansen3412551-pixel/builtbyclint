@@ -577,7 +577,7 @@
     .ph__meta--end { grid-column: span 12; justify-content: flex-start; }
     .ph__name { font-size: clamp(3rem, 26vw, 9rem); }
     /* Phones: the "Let's get to work" badge sits small in the top-right corner */
-    /* Only "[ 001 ] Portfolio" stays in the top rail on phones */
+    /* Only "Portfolio" stays in the top rail on phones */
     .ph__rail--top .ph__meta--center,
     .ph__rail--top .ph__meta--end,
     .ph__eyebrow-years { display: none; }
@@ -603,7 +603,11 @@
 
     .ph__tools { bottom: -44px; }
 
-    .ph__tools-list { --size: 52px; }
+    .ph__tools { gap: 10px 14px; }
+    .ph__tools-list { --size: clamp(46px, 14vw, 60px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ph__tool { transition: none; }
   }
 
   /* ── Keyframes ── */
@@ -2372,7 +2376,6 @@
 >
   <span class="ph__glow" aria-hidden="true"></span><header class="ph__rail ph__rail--top ph-fade" style="--d: 0">
     <p class="ph__meta">
-      <span class="ph__index">[ 001 ]</span>
       <span>Portfolio<span class="ph__eyebrow-years"> - 2020 / 2026</span></span>
     </p>
     <p class="ph__meta ph__meta--center">
@@ -2458,7 +2461,6 @@
   "
 ><header class="cr__head">
     <p class="cr__eyebrow">
-      <span class="cr__index">[ 002 ]</span>
       <span>Client results</span><span class="cr__year-badge cr-glass">
           <span class="cr__year-badge-num">2026</span><span class="cr__year-badge-text">Projects delivered this year</span></span></p>
     <h2 class="cr__heading">Proof, not <em>promises</em></h2><div class="cr__intro"><p>Behind every result is a better experience for the people visiting, exploring, and buying from these stores. Here's what changed and the progress our clients achieved.</p></div><p class="cr__count" aria-hidden="true">
@@ -2940,28 +2942,52 @@ Customer engagement and retention campaigns</li></ul><button type="button" class
       <div class="cr__past-head">
         <p class="cr__label">Earlier work</p><span class="cr__past-years">2020 - 2025</span></div>
       <ul class="cr__past-list" role="list"><li>
-              <a class="cr__past-row" href="https://belcopia.com" target="_blank" rel="noopener">
-                <span class="cr__past-num">01</span>
-                <span class="cr__past-site">belcopia.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
-            </li><li>
               <a class="cr__past-row" href="https://archicfurniture.com" target="_blank" rel="noopener">
-                <span class="cr__past-num">02</span>
-                <span class="cr__past-site">archicfurniture.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
-            </li><li>
-              <a class="cr__past-row" href="https://primefair.com" target="_blank" rel="noopener">
-                <span class="cr__past-num">03</span>
-                <span class="cr__past-site">primefair.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+                <span class="cr__past-num">01</span>
+                <span class="cr__past-site">archicfurniture.com</span><span class="cr__past-roles"><span class="cr__past-role">Shopify Full Stack</span><span class="cr__past-role"> Suppliers Acquisition</span><span class="cr__past-role"> High Ticket Ecom (Dropshipping)</span></span></a>
             </li><li>
               <a class="cr__past-row" href="https://innovdepot.com" target="_blank" rel="noopener">
-                <span class="cr__past-num">04</span>
-                <span class="cr__past-site">innovdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+                <span class="cr__past-num">02</span>
+                <span class="cr__past-site">innovdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Shopify Full Stack</span><span class="cr__past-role"> Suppliers Acquisition</span><span class="cr__past-role"> High Ticket Ecom (Dropshipping)</span></span></a>
             </li><li>
               <a class="cr__past-row" href="https://theeverythingdepot.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">03</span>
+                <span class="cr__past-site">theeverythingdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Shopify Full Stack</span><span class="cr__past-role"> Suppliers Acquisition</span><span class="cr__past-role"> High Ticket Ecom (Dropshipping)</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://primefair.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">04</span>
+                <span class="cr__past-site">primefair.com</span><span class="cr__past-roles"><span class="cr__past-role">Shopify Full Stack</span><span class="cr__past-role"> Suppliers Acquisition</span><span class="cr__past-role"> High Ticket Ecom (Dropshipping)</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://belcopia.com" target="_blank" rel="noopener">
                 <span class="cr__past-num">05</span>
-                <span class="cr__past-site">theeverythingdepot.com</span><span class="cr__past-roles"><span class="cr__past-role">Supplier & inventory coordination</span><span class="cr__past-role"> Product listings & inventory</span><span class="cr__past-role"> B2B</span></span></a>
+                <span class="cr__past-site">belcopia.com</span><span class="cr__past-roles"><span class="cr__past-role">Shopify Full Stack</span><span class="cr__past-role"> Suppliers Acquisition</span><span class="cr__past-role"> High Ticket Ecom (Dropshipping)</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://coachlauraphillips.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">06</span>
+                <span class="cr__past-site">coachlauraphillips.com</span><span class="cr__past-roles"><span class="cr__past-role">Reels Editor</span><span class="cr__past-role"> Video Ads Editor</span><span class="cr__past-role"> Creative Content</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://acquisent.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">07</span>
+                <span class="cr__past-site">acquisent.com</span><span class="cr__past-roles"><span class="cr__past-role">B2B Prospecting</span><span class="cr__past-role"> Client Acquisition</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://venturechase.org" target="_blank" rel="noopener">
+                <span class="cr__past-num">08</span>
+                <span class="cr__past-site">venturechase.org</span><span class="cr__past-roles"><span class="cr__past-role">Lead Acquisition</span><span class="cr__past-role"> Prospecting</span><span class="cr__past-role"> Market Research</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://newhorizons.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">09</span>
+                <span class="cr__past-site">newhorizons.com</span><span class="cr__past-roles"><span class="cr__past-role">Lead Qualification</span><span class="cr__past-role"> Education Sales</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://veeva.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">10</span>
+                <span class="cr__past-site">veeva.com</span><span class="cr__past-roles"><span class="cr__past-role">List Building</span><span class="cr__past-role"> Web Scraping</span><span class="cr__past-role"> Data Mining</span></span></a>
+            </li><li>
+              <a class="cr__past-row" href="https://kwselect.kw.com" target="_blank" rel="noopener">
+                <span class="cr__past-num">11</span>
+                <span class="cr__past-site">kwselect.kw.com</span><span class="cr__past-roles"><span class="cr__past-role">ISA</span><span class="cr__past-role"> Lead Nurturing</span></span></a>
             </li><li>
               <a class="cr__past-row" href="https://rcncpas.com" target="_blank" rel="noopener">
-                <span class="cr__past-num">06</span>
+                <span class="cr__past-num">12</span>
                 <span class="cr__past-site">rcncpas.com</span><span class="cr__past-roles"><span class="cr__past-role">Inside sales</span><span class="cr__past-role"> Email marketing</span><span class="cr__past-role"> Calendar management</span></span></a>
             </li></ul>
     </div><dialog class="cr__lightbox" data-lightbox aria-label="Proof screenshot">
@@ -3005,7 +3031,6 @@ Customer engagement and retention campaigns</li></ul><button type="button" class
 >
   <div class="rm__grid"><aside class="rm__panel">
       <p class="rm__eyebrow">
-        <span class="rm__index">[ 003 ]</span>
         <span>The roadmap</span>
       </p>
       <h2 class="rm__heading">From blank store <em>to page one</em></h2><div class="rm__intro"><p>One clear path from the first call to a store that ranks, runs ads and sells. Every phase has a timeframe, deliverables and a result you can see.</p></div><ul class="rm__stats"><li>
@@ -3710,7 +3735,6 @@ Monthly reports</li></ul><p class="rm__outcome">
   "
 ><header class="pr__head">
     <p class="pr__eyebrow">
-      <span class="pr__index">[ 003 ]</span>
       <span>Pricing</span>
     </p>
     <h2 class="pr__heading">Clear <em>pricing</em></h2><div class="pr__intro"><p>Fixed prices, no surprises. One-time builds, plus monthly SEO for All in clients who want to keep climbing.</p></div></header><div class="pr__calc">
@@ -4036,7 +4060,6 @@ Monthly report</span>
 >
   <span class="cf__glow" aria-hidden="true"></span><header class="cf__rail cf__rail--top">
     <p class="cf__meta">
-      <span class="cf__index">[ 004 ]</span>
       <span>Get in touch</span>
     </p><p class="cf__meta cf__meta--end">
       <span></span></p>
@@ -4893,9 +4916,23 @@ document.querySelectorAll('form[data-static-cf]').forEach(function(form){
       startToolsTap() {
         const list = this.querySelector('.ph__tools-list');
         if (!list || window.matchMedia('(hover: hover)').matches) return;
-        list.addEventListener('click', () => list.classList.toggle('is-fanned'));
-        document.addEventListener('click', (e) => {
-          if (!list.contains(e.target)) list.classList.remove('is-fanned');
+        /* Phones: the logos fan out and back on their own while on screen; a tap still toggles them */
+        let timer = null;
+        let held = false;
+        const play = () => {
+          if (timer || this.reduced) return;
+          setTimeout(() => list.classList.add('is-fanned'), 400);
+          timer = setInterval(() => { if (!held) list.classList.toggle('is-fanned'); }, 2200);
+        };
+        const stop = () => { clearInterval(timer); timer = null; list.classList.remove('is-fanned'); };
+        new IntersectionObserver((entries) => {
+          entries.forEach((en) => (en.isIntersecting ? play() : stop()));
+        }, { threshold: 0.6 }).observe(list);
+        list.addEventListener('click', () => {
+          held = true;
+          list.classList.toggle('is-fanned');
+          clearTimeout(this.toolsHold);
+          this.toolsHold = setTimeout(() => { held = false; }, 4000);
         });
       }
 
