@@ -2072,7 +2072,7 @@
   .pr__book-summary dt { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
   .pr__book-summary dd { margin: 4px 0 0; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; color: var(--pr-accent); font-variant-numeric: tabular-nums; }
 
-  .pr__book-breakdown { margin: -6px 0 0; font-size: 12px; opacity: 0.6; }
+  .pr__book-breakdown { margin: 8px 0 14px; font-size: 12px; opacity: 0.6; }
   .pr__book-breakdown:empty { display: none; }
 
   .pr__fields {
@@ -2234,7 +2234,7 @@
   }
   .qk__panel[hidden] { display: none; }
   .qk__card {
-    max-height: min(640px, calc(100dvh - 120px)); overflow-y: auto; overscroll-behavior: contain;
+    max-height: min(760px, calc(100dvh - 120px)); overflow-y: auto; overscroll-behavior: contain;
     padding: 22px;
     border: 1px solid rgb(255 255 255 / 0.14); border-radius: 22px;
     background:
@@ -2285,9 +2285,9 @@
   .qk__choice:hover .qk__choice-go, .qk__send:hover .qk__choice-go { translate: 3px 0; }
 
   /* Plan cards */
-  .qk__plans { display: grid; gap: 10px; margin-top: 18px; }
+  .qk__plans { display: grid; gap: 8px; margin-top: 12px; }
   .qk__plan {
-    display: grid; gap: 8px; width: 100%; padding: 16px 18px; border-radius: 16px; cursor: pointer; text-align: left;
+    display: grid; gap: 5px; width: 100%; padding: 13px 16px; border-radius: 16px; cursor: pointer; text-align: left;
     font-family: var(--font-body--family); transition: translate 0.5s var(--qk-ease), border-color 0.3s ease;
   }
   .qk__plan:hover { translate: 0 -2px; border-color: rgb(var(--qk-accent-rgb) / 0.55); }
@@ -2298,8 +2298,23 @@
   .qk__plan--featured .qk__plan-tag { border-color: rgb(var(--qk-accent-rgb) / 0.5); color: var(--qk-accent); opacity: 1; }
   .qk__plan-line { font-size: 13px; line-height: 1.45; opacity: 0.65; }
   .qk__plan-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 2px; }
-  .qk__plan-price { font-size: 26px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .qk__plan-price { font-size: 24px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .qk__plan--featured .qk__plan-price { color: var(--qk-accent); }
+  .qk__skus { margin-top: 14px; }
+  .qk__skus-label { display: block; font-size: 12px; opacity: 0.7; }
+  .qk__skus-control { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+  .qk__range { --fill: 0%; flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: pan-y; }
+  .qk__range::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--qk-accent) var(--fill), #fff var(--fill)); }
+  .qk__range::-moz-range-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--qk-accent) var(--fill), #fff var(--fill)); }
+  .qk__range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9.5px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.5), rgb(var(--qk-accent-rgb) / 0.85) 60%); box-shadow: 0 6px 18px -4px rgb(var(--qk-accent-rgb) / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.4); }
+  .qk__range::-moz-range-thumb { width: 24px; height: 24px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.5), rgb(var(--qk-accent-rgb) / 0.85) 60%); box-shadow: 0 6px 18px -4px rgb(var(--qk-accent-rgb) / 0.8); }
+  .qk__range:focus-visible { outline: 2px solid var(--qk-accent); outline-offset: 6px; border-radius: 4px; }
+  .qk__skus-out { min-width: 8ch; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qk__plan-note { font-size: 11.5px; line-height: 1.4; opacity: 0.55; font-variant-numeric: tabular-nums; }
+  .qk__plan-note:empty { display: none; }
+  .qk__plan-price span { display: inline-block; }
+  .qk__plan-price span.is-bump { animation: qk-bump 0.4s ease; }
+  @keyframes qk-bump { 40% { transform: translateY(-3px); opacity: 0.6; } }
   .qk__plan-book { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; opacity: 0.85; }
   .qk__more { display: inline-block; margin-top: 16px; color: inherit; font-size: 13px; opacity: 0.7; text-underline-offset: 4px; }
   .qk__more:hover { opacity: 1; color: var(--qk-accent); }
@@ -4832,21 +4847,31 @@ document.querySelectorAll('form[data-static-cf]').forEach(function(form){
         </div>
         <p class="qk__eyebrow">Pricing</p>
         <h2 class="qk__title">Select a <em>plan</em></h2>
+        <div class="qk__skus" data-qk-skus-wrap>
+          <label class="qk__skus-label" for="QkSkus">How many products (SKUs) do you have?</label>
+          <div class="qk__skus-control">
+            <input class="qk__range" type="range" id="QkSkus" min="10" max="1000" step="10" value="100" data-qk-skus>
+            <output class="qk__skus-out" for="QkSkus"><span data-qk-skus-out>100</span> SKUs</output>
+          </div>
+        </div>
         <div class="qk__plans">
           <button type="button" class="qk__plan qk-glass" data-qk-plan="Site Rebuild">
             <span class="qk__plan-top"><span class="qk__plan-name">Site Rebuild</span><span class="qk__plan-tag">Basic retouch</span></span>
             <span class="qk__plan-line">A clean, simple Shopify site.</span>
             <span class="qk__plan-foot"><span class="qk__plan-price">$<span data-qk-price="Site Rebuild"></span></span><span class="qk__plan-book">Book <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <span class="qk__plan-note" data-qk-note="Site Rebuild"></span>
           </button>
           <button type="button" class="qk__plan qk-glass" data-qk-plan="Rebuild + Listings">
             <span class="qk__plan-top"><span class="qk__plan-name">Rebuild + Listings</span></span>
             <span class="qk__plan-line">Your rebuild, with your catalogue loaded in.</span>
             <span class="qk__plan-foot"><span class="qk__plan-price">$<span data-qk-price="Rebuild + Listings"></span></span><span class="qk__plan-book">Book <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <span class="qk__plan-note" data-qk-note="Rebuild + Listings"></span>
           </button>
           <button type="button" class="qk__plan qk-glass qk__plan--featured" data-qk-plan="All in">
             <span class="qk__plan-top"><span class="qk__plan-name">All in</span><span class="qk__plan-tag">Starter plan</span></span>
             <span class="qk__plan-line">Rebuild, rank and grow. The full package.</span>
             <span class="qk__plan-foot"><span class="qk__plan-price">$<span data-qk-price="All in"></span></span><span class="qk__plan-book">Book <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <span class="qk__plan-note" data-qk-note="All in"></span>
           </button>
         </div>
         <a class="qk__more" href="#pricing" data-qk-pricing>See full pricing and what's included</a>
@@ -5427,7 +5452,21 @@ document.querySelectorAll('form[data-static-form]').forEach(function(form){
   /* Plan prices follow the pricing section (and its SKU slider) */
   var plans=function(){return [].slice.call(document.querySelectorAll('[data-plan][data-name]'));};
   var syncPrices=function(){plans().forEach(function(p){var n=p.getAttribute('data-name').replace('All-in','All in');var a=p.querySelector('[data-amount]');var t=root.querySelector('[data-qk-price="'+n+'"]');if(a&&t)t.textContent=a.textContent.trim();});};
-  syncPrices();root.querySelector('[data-qk-go="plans"]').addEventListener('click',syncPrices);
+  /* SKU slider: drives the pricing section's own slider, so prices, notes and the booking form all match */
+  var qr=root.querySelector('[data-qk-skus]'),qo=root.querySelector('[data-qk-skus-out]');
+  var pr=document.querySelector('.pr__range[data-skus]');
+  var paint=function(){var mn=+qr.min,mx=+qr.max;qr.style.setProperty('--fill',((qr.value-mn)/(mx-mn))*100+'%');qo.textContent=(+qr.value).toLocaleString('en-US');};
+  var syncNotes=function(){plans().forEach(function(p){var n=p.getAttribute('data-name').replace('All-in','All in');var t=root.querySelector('[data-qk-note="'+n+'"]');if(!t)return;
+    var b=p.querySelector('[data-breakdown]')||p.querySelector('[data-no-listing]');t.textContent=b?b.textContent.trim().replace(/s*[–—]s*/g,' - '):'';});};
+  if(pr){qr.min=pr.min;qr.max=pr.max;qr.step=pr.step;qr.value=pr.value;}else{root.querySelector('[data-qk-skus-wrap]').hidden=true;}
+  paint();
+  qr.addEventListener('input',function(){paint();if(!pr)return;pr.value=qr.value;pr.dispatchEvent(new Event('input',{bubbles:true}));
+    plans().forEach(function(p){var n=p.getAttribute('data-name').replace('All-in','All in');var t=root.querySelector('[data-qk-price="'+n+'"]');var a=p.querySelector('[data-amount]');
+      if(t&&a&&t.textContent!==a.textContent.trim()){t.textContent=a.textContent.trim();if(!reduced){t.classList.remove('is-bump');void t.offsetWidth;t.classList.add('is-bump');}}});
+    syncNotes();});
+  if(pr)pr.addEventListener('input',function(){if(qr.value!==pr.value){qr.value=pr.value;paint();}});
+  var syncAll=function(){if(pr&&qr.value!==pr.value){qr.value=pr.value;paint();}syncPrices();syncNotes();};
+  syncAll();root.querySelector('[data-qk-go="plans"]').addEventListener('click',syncAll);
   root.querySelectorAll('[data-qk-plan]').forEach(function(b){b.addEventListener('click',function(){
     var name=b.getAttribute('data-qk-plan');
     var plan=plans().find(function(p){return p.getAttribute('data-name').replace('All-in','All in')===name;});
